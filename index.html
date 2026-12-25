@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PickCart | Online Shopping</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <h1 class="logo"><span style="color: initial">🛒</span> PickCart</h1>
+        <input type="search" id="search" placeholder="Search products" aria-label="Search products">
+        <button id="themeBtn">Dark mode</button>
+        <button id="wishBtn" aria-pressed="false">Wishlist <span id="wishCount">0</span></button>
+        <button id="openCart" class="primary">Cart <span id="badge">0</span></button>
+    </header>
+    <section class="banner">
+        <h2>Good finds, all in one cart</h2>
+        <p>Browse clothing, jewellery and electronics.</p>
+        <a href="#filters">Shop now</a>
+    </section>
+
+    <main>
+        <nav id="filters" aria-label="Categories"></nav>
+        <div class="controls">
+            <label>Sort by
+                <select id="sort">
+                    <option value="default">Featured</option>
+                    <option value="low">Price: low to high</option>
+                    <option value="high">Price: high to low</option>
+                    <option value="rating">Top rated</option>
+                </select>
+            </label>
+            <label>Max price: <strong id="priceValue"></strong>
+                <input type="range" id="price" min="0" max="1000" value="1000">
+            </label>
+        </div>
+        <p id="status" role="status">Loading products…</p>
+        <section id="grid"></section>
+    </main>
+
+    <footer class="site-footer">
+        <p><strong>PickCart</strong></p>
+        <p>Pick it. Cart it. Love it.</p>
+        <p>A demo project by Pavana. Product data from FakeStoreAPI.</p>
+    </footer>
+
+    <div id="toast" popover="manual" role="status"></div>
+
+    <dialog id="drawer" aria-label="Shopping cart">
+        <div class="drawer-inner">
+            <form method="dialog" class="row">
+                <h2>Your cart</h2>
+                <button>Close</button>
+            </form>
+            <ul id="cartItems"></ul>
+            <footer>
+                <div class="row"><span>Total</span><strong id="total">$0.00</strong></div>
+                <button id="checkoutBtn" class="primary">Check out</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <dialog id="detail" aria-label="Product details">
+        <form method="dialog" class="row end"><button>Close</button></form>
+        <div id="detailBody"></div>
+    </dialog>
+
+    <dialog id="checkout" aria-label="Checkout">
+        <form id="orderForm">
+            <h2>Checkout</h2>
+            <p>This is a demo. No payment is taken.</p>
+            <label>Name <input name="name" required></label>
+            <label>Email <input name="email" type="email" required></label>
+            <label>Address <textarea name="address" rows="3" required></textarea></label>
+            <p class="row"><span>To pay</span><strong id="payTotal"></strong></p>
+            <div class="row">
+                <button type="button" id="cancelOrder">Back</button>
+                <button class="primary">Place order</button>
+            </div>
+        </form>
+        <div id="confirmation" hidden>
+            <h2>Order confirmed</h2>
+            <p id="confirmText"></p>
+            <form method="dialog"><button class="primary">Continue shopping</button></form>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
